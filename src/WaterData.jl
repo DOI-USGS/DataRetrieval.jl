@@ -626,34 +626,26 @@ function _rename_id!(df::DataFrame, output_id::String)
   return df
 end
 
+const _NUMERIC_COLS = Set([
+  "altitude", "altitude_accuracy", "contributing_drainage_area",
+  "drainage_area", "hole_constructed_depth", "value", "well_constructed_depth",
+])
+
+const _DATE_COLS = Set([
+  "begin", "begin_utc", "construction_date", "end", "end_utc",
+  "last_modified", "time",
+])
+
+_to_float(x) = x === missing ? missing : tryparse(Float64, string(x))
+
 function _cast_columns!(df::DataFrame)
   isempty(df) && return df
-
-  numeric_cols = Set([
-    "altitude",
-    "altitude_accuracy",
-    "contributing_drainage_area",
-    "drainage_area",
-    "hole_constructed_depth",
-    "value",
-    "well_constructed_depth",
-  ])
-  date_cols = Set([
-    "begin",
-    "begin_utc",
-    "construction_date",
-    "end",
-    "end_utc",
-    "last_modified",
-    "time",
-  ])
-
   for c in names(df)
     col_name = lowercase(string(c))
-    if col_name in numeric_cols
-      df[!, c] = map(x -> x === missing ? missing : tryparse(Float64, string(x)), df[!, c])
-    elseif col_name in date_cols
-      df[!, c] = map(x -> _try_datetime(x), df[!, c])
+    if col_name in _NUMERIC_COLS
+      df[!, c] = map(_to_float, df[!, c])
+    elseif col_name in _DATE_COLS
+      df[!, c] = map(_try_datetime, df[!, c])
     end
   end
   return df

@@ -50,14 +50,14 @@ end
 
 function _custom_get(url; query_params=nothing, ssl_check=true)
     headers = _default_headers()
-    
-    # Select kwargs based on whether query_params is provided
-    kwargs = (connect_timeout=30, retry=true, retry_limit=5, require_ssl_verification=ssl_check)
-    if query_params !== nothing
-        kwargs = merge(kwargs, (query=query_params,))
+    if query_params === nothing
+        return HTTP.request("GET", url, headers;
+                            connect_timeout=30, retry=true, retry_limit=5,
+                            require_ssl_verification=ssl_check)
     end
-
-    return HTTP.request("GET", url, headers; kwargs...)
+    return HTTP.request("GET", url, headers;
+                        query=query_params, connect_timeout=30, retry=true,
+                        retry_limit=5, require_ssl_verification=ssl_check)
 end
 
 function _query_value(v)
