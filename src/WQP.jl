@@ -176,21 +176,20 @@ function _map_key!(d, old, new)
     end
 end
 
-const LEGACY_WARNING_SHOWN = Ref(false)
-const WQX3_WARNING_SHOWN = Ref(false)
+const _WARNED_ONCE = Set{Symbol}()
 
-function _warn_legacy_once!()
-    if !LEGACY_WARNING_SHOWN[]
-        @warn "WQP legacy format is deprecated and USGS legacy data may be stale. Prefer WQX3.0 where available by using legacy=false."
-        LEGACY_WARNING_SHOWN[] = true
+function _warn_once!(key::Symbol, msg::AbstractString)
+    if !(key in _WARNED_ONCE)
+        @warn msg
+        push!(_WARNED_ONCE, key)
     end
+    return nothing
 end
 
-function _warn_wqx3_once!()
-    if !WQX3_WARNING_SHOWN[]
-        @warn "WQX3.0 support is experimental and queries may be slow or intermittent."
-        WQX3_WARNING_SHOWN[] = true
-    end
-end
+_warn_legacy_once!() = _warn_once!(:legacy,
+    "WQP legacy format is deprecated and USGS legacy data may be stale. Prefer WQX3.0 where available by using legacy=false.")
+
+_warn_wqx3_once!() = _warn_once!(:wqx3,
+    "WQX3.0 support is experimental and queries may be slow or intermittent.")
 
 end
