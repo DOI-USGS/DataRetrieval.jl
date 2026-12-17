@@ -45,7 +45,15 @@ isdefined(Main, :_try_live) || include("test_utils.jl")
         pop!(ENV, "API_USGS_PAT", nothing)
         clear_token!()
         @test api_key(token_url) === nothing
-        @test haskey(Dict(DataRetrieval._default_headers(token_url)), "user-agent")
+        headers = Dict(DataRetrieval._default_headers(token_url))
+        @test startswith(headers["User-Agent"], "julia-dataretrieval/")
+        @test !endswith(headers["User-Agent"], "version-unknown")
+        @test headers["Accept"] == "application/json"
+        @test headers["lang"] == "en-US"
+        # Other hosts get only the User-Agent.
+        @test Dict(DataRetrieval._default_headers(
+            "https://www.waterqualitydata.us/data/Result/search?")) ==
+            Dict("User-Agent" => headers["User-Agent"])
 
         # --- Case 2: ENV token ---
         ENV["API_USGS_PAT"] = "env-token"

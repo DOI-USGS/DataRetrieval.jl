@@ -45,12 +45,18 @@ function _is_token_host(url)
            uri.port in ("", "443")
 end
 
-function _default_headers(url)
-    jdr_version = pkgversion(DataRetrieval)
-    jdr_user_agent = string("julia-dataretrieval/", jdr_version)
-    headers = ["user-agent" => jdr_user_agent]
+# Identifies this package to every service, matching python-dataretrieval's
+# "python-dataretrieval/<version>" so USGS can attribute traffic by client.
+const _USER_AGENT = string("julia-dataretrieval/",
+                           something(pkgversion(@__MODULE__), "version-unknown"))
 
-    token = _is_token_host(url) ? _resolve_usgs_api_token() : nothing
+function _default_headers(url)
+    headers = ["User-Agent" => _USER_AGENT]
+    _is_token_host(url) || return headers
+
+    # Water Data requests also carry the headers python-dataretrieval sends.
+    push!(headers, "Accept" => "application/json", "lang" => "en-US")
+    token = _resolve_usgs_api_token()
     if token !== nothing
         push!(headers, "X-Api-Key" => token)
     end
