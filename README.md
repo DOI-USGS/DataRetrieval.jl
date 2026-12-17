@@ -8,8 +8,8 @@ package for obtaining USGS water data directly from web services.
 There is also a [Python dataretrieval](https://github.com/DOI-USGS/dataretrieval-python)
 package with the same functionality.
 
-Current Julia support includes NWIS, WQP, and WaterData samples-data API
-functions.
+Current Julia support includes the USGS Water Data APIs (`WaterData`), the
+Water Quality Portal (`WQP`), and the Network Linked Data Index (`NLDI`).
 
 
 **Note:** DataRetrieval.jl is currently maintained by an AI agent tasked with
@@ -22,9 +22,25 @@ ported as expected, please open an issue.
 
 ## Introduction
 
-USGS data access is actively transitioning from legacy NWIS web services to
-USGS Water Data APIs. In general, prefer `WaterData.*` functions for new
-workflows when equivalent functionality exists.
+USGS is retiring the legacy NWIS web services
+([announcement](https://waterdata.usgs.gov/blog/api-waterservices-decom/)),
+so the `NWIS` module has been removed. Each former `NWIS` function now throws
+an error naming its `WaterData` replacement:
+
+| Removed | Replacement |
+|:--- |:--- |
+| `NWIS.dv` | `WaterData.daily` |
+| `NWIS.iv` / `NWIS.uv` / `NWIS.unit` | `WaterData.continuous` |
+| `NWIS.site` | `WaterData.monitoring_locations` |
+| `NWIS.pcode` | `WaterData.reference_table("parameter-codes")` |
+| `NWIS.qwdata` | `WaterData.samples` |
+
+To keep using `NWIS` while the endpoints remain online, pin the last commit
+that includes it:
+
+```julia
+pkg> add https://github.com/DOI-USGS/DataRetrieval.jl.git#ba80b09f313d607ee184f3f6fa4d48619446eb31
+```
 
 
 ## Installation
@@ -120,43 +136,11 @@ julia> stats_por, _ = WaterData.stats_por(
        )
 ```
 
-Each function returns a `DataFrame` and a `HTTP.Messages.Response` object.
+Each function returns a `DataFrame` and a `HTTP.Response` object.
 You can inspect the HTTP status of any call:
 
 ```julia
 julia> iv_response.status
-200
-```
-
-### Legacy NWIS Example
-
-Legacy NWIS functions are still available where services remain active.
-
-```julia
-julia> using DataRetrieval
-julia> df, response = NWIS.site("05114000")
-```
-
-The `NWIS.site` function returns a `DataFrame` containing the site
-information and a `HTTP.Messages.Response` object containing the raw API GET
-query response. The `DataFrame` can be printed to the console:
-
-```julia
-julia> df
-1×12 DataFrame
- Row │ agency_cd  site_no   station_nm                    site_tp_cd  dec_lat_ ⋯
-     │ String7    String15  String31                      String3     String15 ⋯
-─────┼──────────────────────────────────────────────────────────────────────────
-   1 │ USGS       05114000  SOURIS RIVER NR SHERWOOD, ND  ST          48.99001 ⋯
-                                                               8 columns omitted
-```
-
-The `HTTP.Messages.Response` object can be used to examine the raw API GET
-query response. For example, we can look at the status of the GET request; a
-200 code, for example, indicates a successful response:
-
-```julia
-julia> response.status
 200
 ```
 

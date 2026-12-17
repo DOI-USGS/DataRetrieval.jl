@@ -9,12 +9,11 @@ versions of data retrieval are available:
 package currently takes place on GitHub, in the
 [DataRetrieval.jl repository](https://github.com/DOI-USGS/DataRetrieval.jl).
 
-The Julia package includes support for Nwis, Wqp, and Waterdata samples-data
-queries.
+The Julia package includes support for the USGS Water Data APIs, the Water
+Quality Portal (WQP), and the Network Linked Data Index (NLDI).
 
-USGS data access is transitioning from legacy NWIS web services to modern
-Water Data APIs. In general, prefer `WaterData.*` functions for new
-workflows when equivalent Julia functionality is available.
+USGS is retiring the legacy NWIS web services in favor of the Water Data APIs,
+and the `NWIS` module has been removed. Use `WaterData.*` functions instead.
 
 For broader upstream migration and status context from the R package, see:
 
@@ -23,12 +22,14 @@ For broader upstream migration and status context from the R package, see:
 
 ## Service Modules
 
-DataRetrieval.jl provides data from four primary USGS services, each represented by a module:
+DataRetrieval.jl provides data from three USGS services, each represented by a module:
 
-* **[WaterData](@ref)**: The modernized USGS Water Data API and Samples API. Provides generic OGC API retrieval, daily values, continuous values, monitoring locations, field measurements, series metadata, and chemical sample results. This is the recommended module for new workflows.
-* **[WQP](@ref)**: The Water Quality Portal. Provides water quality data including results, sites, organizations, projects, activities, and detection limits.
-* **[NLDI](@ref)**: The Network Linked Data Index API. Provides functions to navigate flowlines, find upstream/downstream basin boundaries, and discover linked features.
-* **[NWIS](@ref)**: The legacy National Water Information System. Provides historical daily values, instantaneous values, and site metadata. **Note:** Legacy NWIS services are being decommissioned by the USGS. Users are encouraged to migrate to `WaterData` functions.
+* **[`WaterData`](@ref)**: The modernized USGS Water Data API and Samples API. Provides generic OGC API retrieval, daily values, continuous values, monitoring locations, field measurements, series metadata, and chemical sample results. This is the recommended module for new workflows.
+* **[`WQP`](@ref)**: The Water Quality Portal. Provides water quality data including results, sites, organizations, projects, activities, and detection limits.
+* **[`NLDI`](@ref)**: The Network Linked Data Index API. Provides functions to navigate flowlines, find upstream/downstream basin boundaries, and discover linked features.
+
+The legacy **[`NWIS`](@ref)** module has been removed. Each of its former
+functions throws an error naming its `WaterData` replacement.
 
 ### What would you like to do?
 
@@ -48,9 +49,6 @@ For higher rate limits, register for an API key at
 [https://api.waterdata.usgs.gov/signup/](https://api.waterdata.usgs.gov/signup/)
 and set `ENV["API_USGS_PAT"]` before making requests. You can also set a
 session-only override with `set_token!("...")`.
-
-NWIS legacy endpoints are being decommissioned. For water-quality samples,
-prefer `WaterData.samples` over NWIS `qw/qwdata` workflows.
 
 ## Installation
 
