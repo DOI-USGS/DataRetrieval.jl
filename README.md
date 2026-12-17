@@ -120,7 +120,7 @@ julia> stats_por, _ = WaterData.stats_por(
        )
 ```
 
-Each function returns a `DataFrame` and a `HTTP.Messages.Response` object.
+Each function returns a `DataFrame` and a `HTTP.Response` object.
 You can inspect the HTTP status of any call:
 
 ```julia
@@ -138,20 +138,20 @@ julia> df, response = NWIS.site("05114000")
 ```
 
 The `NWIS.site` function returns a `DataFrame` containing the site
-information and a `HTTP.Messages.Response` object containing the raw API GET
+information and a `HTTP.Response` object containing the raw API GET
 query response. The `DataFrame` can be printed to the console:
 
 ```julia
 julia> df
 1×12 DataFrame
- Row │ agency_cd  site_no   station_nm                    site_tp_cd  dec_lat_ ⋯
-     │ String7    String15  String31                      String3     String15 ⋯
+ Row │ agency_cd  site_no   station_nm                      site_tp_cd  dec_la ⋯
+     │ String     String    String                          String      Float6 ⋯
 ─────┼──────────────────────────────────────────────────────────────────────────
-   1 │ USGS       05114000  SOURIS RIVER NR SHERWOOD, ND  ST          48.99001 ⋯
+   1 │ USGS       05114000  SOURIS RIVER NEAR SHERWOOD, ND  ST               4 ⋯
                                                                8 columns omitted
 ```
 
-The `HTTP.Messages.Response` object can be used to examine the raw API GET
+The `HTTP.Response` object can be used to examine the raw API GET
 query response. For example, we can look at the status of the GET request; a
 200 code, for example, indicates a successful response:
 

@@ -11,10 +11,10 @@ function _try_live(f; service_name="Upstream")
     try
         return f()
     catch e
-        if e isa HTTP.ExceptionRequest.StatusError && (e.status == 503 || e.status == 504 || e.status == 429)
+        if e isa HTTP.StatusError && (e.status == 503 || e.status == 504 || e.status == 429)
             @warn "$service_name service unavailable ($(e.status)). Skipping test."
             return nothing, nothing
-        elseif e isa HTTP.Exceptions.HTTPError
+        elseif e isa HTTP.HTTPError
             @warn "$service_name connection/timeout error: $e. Skipping test."
             return nothing, nothing
         end

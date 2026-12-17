@@ -395,9 +395,10 @@ function _read_rdb(response)
         # Skip definition line
         df = CSV.read(IOBuffer(join(vcat(data_lines[1], data_lines[3:end]), "\n")), DataFrame,
                       delim='\t', types=Dict(:site_no => String, :agency_cd => String),
-                      pool=false, silencewarnings=true)
+                      stringtype=String, on_error=:collect)
     else
-        df = CSV.read(IOBuffer(join(data_lines, "\n")), DataFrame, delim='\t', pool=false, silencewarnings=true)
+        df = CSV.read(IOBuffer(join(data_lines, "\n")), DataFrame, delim='\t',
+                      stringtype=String, on_error=:collect)
     end
 
     if "datetime" in names(df)
@@ -406,8 +407,8 @@ function _read_rdb(response)
 
     # Handle service=dv Date conversion if we can infer the service
     is_dv = false
-    if response.request !== nothing && response.request.url !== nothing
-        is_dv = occursin("service=dv", lowercase(HTTP.URI(response.request.url).query))
+    if response.request_url !== nothing
+        is_dv = occursin("service=dv", lowercase(HTTP.URI(response.request_url).query))
     end
     # (Optional: fallback for tests if needed)
     

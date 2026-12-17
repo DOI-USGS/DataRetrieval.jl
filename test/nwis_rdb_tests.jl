@@ -2,13 +2,10 @@
 
 const FIXTURES_DIR = joinpath(@__DIR__, "fixtures")
 
-# Helper: build a mock HTTP.Messages.Response from a fixture file
+# Helper: build a mock HTTP.Response from a fixture file
 function _mock_response(fixture_name; content_type="text/plain")
     body = read(joinpath(FIXTURES_DIR, fixture_name))
-    response = HTTP.Messages.Response(200)
-    response.body = body
-    HTTP.setheader(response, "Content-Type" => content_type)
-    return response
+    return HTTP.Response(200, ["Content-Type" => content_type], body)
 end
 
 isdefined(Main, :_try_live) || include("test_utils.jl")
@@ -108,14 +105,12 @@ isdefined(Main, :_try_live) || include("test_utils.jl")
 
     @testset "HTML error page detection" begin
         # Simulate an HTML error response (decommissioned endpoint redirect)
-        response = HTTP.Messages.Response(200)
-        response.body = Vector{UInt8}("""
+        response = HTTP.Response(200, ["Content-Type" => "text/html"], """
         <html><body>
         <p>This service has moved. Visit
         <a href="https://help.waterdata.usgs.gov">help.waterdata.usgs.gov</a></p>
         </body></html>
         """)
-        HTTP.setheader(response, "Content-Type" => "text/html")
         @test_throws ArgumentError NWIS._read_rdb(response)
     end
 

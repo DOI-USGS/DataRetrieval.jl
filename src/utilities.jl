@@ -67,15 +67,15 @@ token, are rebuilt for each hop's URL and never forwarded to another host.
 function _request(method, url; body=UInt8[], headers=Pair{String,String}[],
                   query=nothing, ssl_check=true, redirect_limit=3)
     response = HTTP.request(method, url, vcat(_default_headers(url), headers), body;
-                            query=query, connect_timeout=30, retry=true,
-                            retry_limit=5, require_ssl_verification=ssl_check,
-                            redirect=false)
+                            query=query, connect_timeout=30, retries=5,
+                            require_ssl_verification=ssl_check, redirect=false)
 
     location = HTTP.header(response, "Location")
-    if !HTTP.isredirect(response) || isempty(location) || redirect_limit == 0
+    if response.status ∉ (301, 302, 303, 307, 308) || isempty(location) ||
+       redirect_limit == 0
         return response
     end
-    next_uri = HTTP.URIs.resolvereference(response.request.url, location)
+    next_uri = HTTP.URIs.resolvereference(response.request_url, location)
     if next_uri.scheme ∉ ("http", "https") || isempty(next_uri.host)
         throw(ArgumentError("unsupported redirect target: $next_uri"))
     end

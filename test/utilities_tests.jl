@@ -15,7 +15,7 @@ isdefined(Main, :_try_live) || include("test_utils.jl")
             url = "http://127.0.0.1:$mock_port/"
             response = DataRetrieval._custom_get(url)
             @test response.status == 200
-            @test isa(response, HTTP.Messages.Response)
+            @test isa(response, HTTP.Response)
             @test any(h -> lowercase(h[1]) == "user-agent", response.request.headers)
         finally
             close(mock_server)
@@ -32,7 +32,7 @@ isdefined(Main, :_try_live) || include("test_utils.jl")
     end
     if response_qp !== nothing
         @test response_qp.status == 200
-        @test isa(response_qp, HTTP.Messages.Response)
+        @test isa(response_qp, HTTP.Response)
         @test any(h -> lowercase(h[1]) == "user-agent", response_qp.request.headers)
     end
 

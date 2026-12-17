@@ -165,7 +165,8 @@ function _generic_call(service, query_params; legacy=true, ssl_check=true)
     if occursin("text/html", content_type)
         throw(ArgumentError("Received an HTML response instead of CSV data from Wqp. This typically indicates an error page or a service issue."))
     end
-    df = DataFrame(CSV.File(response.body; comment="#", ignoreemptyrows=true))
+    df = DataFrame(CSV.File(response.body; comment="#", ignoreemptyrows=true,
+                            stringtype=String))
     return df, response
 end
 
