@@ -25,10 +25,10 @@ For broader upstream migration and status context from the R package, see:
 
 DataRetrieval.jl provides data from four primary USGS services, each represented by a module:
 
-* **[WaterData](@ref)**: The modernized USGS Water Data API and Samples API. Provides generic OGC API retrieval, daily values, continuous values, monitoring locations, field measurements, series metadata, and chemical sample results. This is the recommended module for new workflows.
-* **[WQP](@ref)**: The Water Quality Portal. Provides water quality data including results, sites, organizations, projects, activities, and detection limits.
-* **[NLDI](@ref)**: The Network Linked Data Index API. Provides functions to navigate flowlines, find upstream/downstream basin boundaries, and discover linked features.
-* **[NWIS](@ref)**: The legacy National Water Information System. Provides historical daily values, instantaneous values, and site metadata. **Note:** Legacy NWIS services are being decommissioned by the USGS. Users are encouraged to migrate to `WaterData` functions.
+* **[`WaterData`](@ref)**: The modernized USGS Water Data API and Samples API. Provides generic OGC API retrieval, daily values, continuous values, monitoring locations, field measurements, series metadata, and chemical sample results. This is the recommended module for new workflows.
+* **[`WQP`](@ref)**: The Water Quality Portal. Provides water quality data including results, sites, organizations, projects, activities, and detection limits.
+* **[`NLDI`](@ref)**: The Network Linked Data Index API. Provides functions to navigate flowlines, find upstream/downstream basin boundaries, and discover linked features.
+* **[`NWIS`](@ref)**: The legacy National Water Information System. Provides historical daily values, instantaneous values, and site metadata. **Note:** Legacy NWIS services are being decommissioned by the USGS. Users are encouraged to migrate to `WaterData` functions.
 
 ### What would you like to do?
 
