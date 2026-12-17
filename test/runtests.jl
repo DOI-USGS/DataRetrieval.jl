@@ -9,9 +9,7 @@ using CSV
 isdefined(Main, :_try_live) || include("test_utils.jl")
 
 @testset "All Tests" begin
-    include("nwis_url_tests.jl")
-    include("nwis_rdb_tests.jl")
-    include("nwis_query_tests.jl")
+    include("nwis_tests.jl")
     include("wqp_tests.jl")
     include("waterdata_tests.jl")
     include("nldi_tests.jl")

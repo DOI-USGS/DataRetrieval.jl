@@ -20,25 +20,6 @@ WaterData
 NLDI
 ```
 
-## NWIS Functions
-Functions that are related to the
-[National Water Information System (NWIS)](https://waterdata.usgs.gov/nwis).
-
-```@meta
-CurrentModule = DataRetrieval.NWIS
-```
-
-```@docs
-url
-dv
-pcode
-qwdata
-site
-unit
-uv
-iv
-```
-
 ## WQP Functions
 Functions that are related to the
 [Water Quality Portal](https://waterqualitydata.us/).

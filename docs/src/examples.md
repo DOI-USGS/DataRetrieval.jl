@@ -211,7 +211,9 @@ first(results, 1)
 
 ## Summary of Modern vs Legacy Functions
 
-| Feature | Modern Function | Legacy Function (Deprecated) |
+`NWIS` functions have been removed. `WQP.sites` is still available.
+
+| Feature | Modern Function | Legacy Function |
 |:--- |:--- |:--- |
 | Site Metadata | `WaterData.monitoring_locations` | `NWIS.site` |
 | Daily Values | `WaterData.daily` | `NWIS.dv` |
