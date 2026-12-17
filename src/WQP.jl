@@ -12,7 +12,7 @@ import DataFrames: DataFrame, names
 import CSV
 
 # Import internal utilities from the parent module
-import .._custom_get, .._default_headers, .._query_value
+import .._custom_get, .._query_value
 
 """
     url(service; legacy=true)

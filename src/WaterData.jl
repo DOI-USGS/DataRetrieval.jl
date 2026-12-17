@@ -15,7 +15,7 @@ import CSV
 using Dates
 
 # Import internal utilities from the parent module
-import .._custom_get, .._default_headers, .._query_value
+import .._custom_get, .._request, .._query_value
 
 const BASE_URL = "https://api.waterdata.usgs.gov/samples-data"
 const OGC_BASE_URL = "https://api.waterdata.usgs.gov/ogcapi/v0"
@@ -123,15 +123,11 @@ function data(service; cql=nothing, ssl_check=true, kwargs...)
   end
 
   cql_body = cql isa AbstractDict ? JSON.json(cql) : String(cql)
-  headers = _default_headers()
-  push!(headers, "Content-Type" => "application/query-cql-json")
-
-  response = HTTP.request("POST", url, headers, cql_body,
+  response = _request("POST", url;
+              body=cql_body,
+              headers=["Content-Type" => "application/query-cql-json"],
               query=query_params,
-              connect_timeout=30,
-              retry=true,
-              retry_limit=5,
-              require_ssl_verification=ssl_check)
+              ssl_check=ssl_check)
 
   parsed = JSON.parse(String(response.body))
   parsed_pages = Any[parsed]
